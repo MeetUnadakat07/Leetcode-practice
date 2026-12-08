@@ -9,18 +9,18 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        ListNode *temp1 = headA;
-        ListNode *temp2 = headB;
+        ListNode *ptr1 = headA;
+        ListNode *ptr2 = headB;
 
-        while(temp1 != temp2) {
-            temp1 = temp1 -> next;
-            temp2 = temp2 -> next;
+        while(ptr1 != ptr2) {
+            if(ptr1 == NULL) ptr1 = headB;
+            if(ptr2 == NULL) ptr2 = headA;
 
-            if(temp1 == temp2) return temp1;
+            if(ptr1 == ptr2) return ptr1;
 
-            if(temp1 == NULL) temp1 = headB;
-            if(temp2 == NULL) temp2 = headA;
+            ptr1 = ptr1 -> next;
+            ptr2 = ptr2 -> next;
         }
-        return temp1;
+        return ptr1;
     }
 };
